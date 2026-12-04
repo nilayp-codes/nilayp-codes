@@ -18,13 +18,13 @@ I build LLM-powered products end to end and care most about the boring part that
 ### 🚀 Featured projects
 
 #### [typecast](https://github.com/nilayp-codes/typecast) · Structured Output Agent
-Turns messy job descriptions into **typed, validated JSON**, and measures how often that JSON is actually correct. A strict Pydantic schema, a retry loop that feeds validation errors back to the model, an **eval** of 4 setups × 2 models on 30 real job posts, and an **MCP server** any AI agent can call to check its own output.
+Turns messy job descriptions into **typed, validated JSON**, and measures how often that JSON is actually correct. A strict Pydantic schema, a retry loop that feeds validation errors back to the model, an **eval** of 4 setups × 3 models (two Qwen, Claude Haiku 5.5) on 30 real job posts, and an **MCP server** any AI agent can call to check its own output.
 
-**Finding:** strict JSON mode made both models 98.9% valid, but only 84.7% (235B) and 67.1% (7B) of fields were correct. Valid isn't the same as correct.
+**Finding:** strict JSON mode made both Qwen models 98.9% valid, but field accuracy on those valid outputs was only 86.1% (235B) and 68.2% (7B); end to end, counting failed documents as wrong, 84.7% and 67.1%. Valid isn't the same as correct.
 
 `Python` `Pydantic` `LiteLLM` `MCP` `OpenRouter` `Qwen`
 
-> **Next:** PyPI package.
+> **Shipped:** MCP server on PyPI as [`typecast-mcp`](https://pypi.org/project/typecast-mcp/) (`uvx typecast-mcp`).
 
 #### [resume-ai](https://github.com/nilayp-codes/resume-ai) · AI resume builder, in production
 Live preview, multiple templates and ATS-friendly PDF generation, backed by Gemini.
